@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مُوجِز المعلوماتية — مُلخّص المحاضرات الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --radius: 16px;
+        }
+
+        body.dark {
+            --bg-main: #0b1120;
+            --bg-card: #1e293b;
+            --bg-subtle: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            --primary-light: rgba(99, 102, 241, 0.15);
+            --border: #334155;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 50px;
+        }
+
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-btn {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 0.92rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .helper-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border: 1px dashed var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+
+        .dropzone {
+            border: 2px dashed var(--primary);
+            background: var(--primary-light);
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 16px;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            background: rgba(79, 70, 229, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .dropzone-icon {
+            font-size: 2.1rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .dropzone h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .dropzone p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        #pdfInput { display: none; }
+
+        .file-status {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .file-status.active { display: flex; }
+
+        .examples-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .examples-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .pill-btn {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            resize: vertical;
+            margin-bottom: 16px;
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ratio-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-ghost:hover {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        #outputSection {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .result-block {
+            margin-bottom: 22px;
+        }
+
+        .result-block h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: var(--primary-light);
+            border-right: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bullet-list li {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 12px 16px 12px 16px;
+            padding-right: 32px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: "✦";
+            position: absolute;
+            right: 12px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .keywords-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .keyword-tag {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .quiz-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-q {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .quiz-a {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .toolbar-bottom {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-content">
+        <div class="brand">
+            <div class="logo-icon">م</div>
+            <div class="brand-text">
+                <h1>مُوجِز المعلوماتية</h1>
+                <span>مُلخّص المحاضرات وملفات PDF بالذكاء الاصطناعي</span>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- AI Engine Settings Card -->
+    <div class="card">
+        <div class="section-header">
+            <div class="section-title">🤖 إعدادات محرك الذكاء الاصطناعي (AI)</div>
+            <span class="badge" id="engineModeBadge">وضع التلخيص المحلي (بدون مفتاح)</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="field">
+                <label for="aiProvider">مزوّد الذكاء الاصطناعي</label>
+                <select id="aiProvider" onchange="onProviderChange()">
+                    <option value="local">تلخيص محلي فوري (بدون مفتاح API)</option>
+                    <option value="gemini">Google Gemini API</option>
+                    <option value="openai">OpenAI Chat Completions API</option>
+                    <option value="custom">نقطة نهاية مخصصة (OpenAI-Compatible)</option>
+                </select>
+            </div>
+
+            <div class="field" id="modelField">
+                <label for="aiModel">اسم النموذج (Model)</label>
+                <input type="text" id="aiModel" value="gemini-2.5-flash" placeholder="مثال: gemini-2.5-flash أو gpt-4o-mini">
+            </div>
+
+            <div class="field" id="apiKeyField" style="display: none;">
+                <label for="apiKey">مفتاح API (يُحفظ في متصفحك فقط)</label>
+                <input type="password" id="apiKey" placeholder="الصق مفتاح API هنا...">
+            </div>
+
+            <div class="field" id="endpointField" style="display: none;">
+                <label for="customEndpoint">رابط Endpoint</label>
+                <input type="text" id="customEndpoint" placeholder="https://api.example.com/v1/chat/completions">
+            </div>
+        </div>
+
+        <div class="helper-note">
+            💡 <strong>ملاحظة أمان:</strong> إذا أدخلت مفتاح API من المتصفح مباشرة، فسيُحفظ محلياً في <code>localStorage</code> على جهازك فقط. في المشاريع المنشورة للعامة يُفضَّل وضع المفتاح في خادم خلفي (Backend) حتى لا يراه الزوار. وإذا تركته على «تلخيص محلي فوري» فسيعمل مباشرة دون أي مفتاح.
+        </div>
+    </div>
+
+    <!-- Input Card -->
+    <div class="card">
+        <div class="section-header">
+            <div class="section-title">📄 ارفع ملف PDF أو الصق نص المحاضرة</div>
+        </div>
+
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('pdfInput').click()">
+            <span class="dropzone-icon">📥</span>
+            <h3>اضغط هنا لاختيار ملف PDF أو اسحبه وأفلته</h3>
+            <p>يستخرج النص من ملف الـ PDF ثم يرسله للمحرك المختار لتلخيصه</p>
+            <input type="file" id="pdfInput" accept="application/pdf">
+        </div>
+
+        <div class="file-status" id="fileStatus">
+            <span id="fileNameDisplay">تم تحميل الملف</span>
+            <span id="pageCountDisplay" style="color: var(--primary); font-weight: 700;"></span>
+        </div>
+
+        <div class="loader" id="statusLoader">⏳ جاري المعالجة...</div>
+
+        <div class="examples-bar">
+            <span class="examples-label">جرّب نص جاهز:</span>
+            <button type="button" class="pill-btn" onclick="loadSample('os')">نظم التشغيل (OS)</button>
+            <button type="button" class="pill-btn" onclick="loadSample('net')">الشبكات وبروتوكول TCP/IP</button>
+            <button type="button" class="pill-btn" onclick="loadSample('algo')">الخوارزميات والتعقيد الزمني</button>
+        </div>
+
+        <textarea id="lectureInput" placeholder="سيظهر نص ملف الـ PDF هنا تلقائياً بعد رفعه، أو يمكنك لصق أي نص محاضرة مباشرة هنا..."></textarea>
+
+        <div class="controls-row">
+            <div class="ratio-control">
+                <label for="summaryLength">حجم الملخص:</label>
+                <select id="summaryLength">
+                    <option value="short">مختصر جداً (أهم 3 نقاط)</option>
+                    <option value="medium" selected>متوسط (متوازن للمراجعة)</option>
+                    <option value="detailed">مفصّل (شامل لأغلب الأفكار)</option>
+                </select>
+            </div>
+
+            <div class="action-btns">
+                <button type="button" class="btn-ghost" onclick="clearAll()">مسح</button>
+                <button type="button" class="btn-primary" id="summarizeBtn" onclick="processLecture()">✨ لخّص المحاضرة الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output Card -->
+    <div class="card" id="outputSection">
+        <div class="section-header">
+            <div class="section-title">📌 نتيجة التلخيص</div>
+            <span class="badge" id="resultSourceBadge">محلي</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-num" id="statOrigWords">0</div>
+                <div class="stat-label">كلمة في النص الأصلي</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statSumWords">0</div>
+                <div class="stat-label">كلمة في الملخص</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statSaved">0%</div>
+                <div class="stat-label">نسبة الاختصار</div>
+            </div>
+        </div>
+
+        <div class="result-block">
+            <h3>💡 الفكرة المحورية للمحاضرة</h3>
+            <div class="highlight-box" id="coreIdeaBox"></div>
+        </div>
+
+        <div class="result-block">
+            <h3>📝 أهم النقاط المستخلصة</h3>
+            <ul class="bullet-list" id="keyPointsList"></ul>
+        </div>
+
+        <div class="result-block">
+            <h3>🔑 أبرز المصطلحات والكلمات المفتاحية</h3>
+            <div class="keywords-wrap" id="keywordsContainer"></div>
+        </div>
+
+        <div class="result-block">
+            <h3>🎯 أسئلة مراجعة سريعة</h3>
+            <div id="quizContainer"></div>
+        </div>
+
+        <div class="toolbar-bottom">
+            <button type="button" class="btn-copy" onclick="copySummary()" id="copyBtn">📋 نسخ الملخص الكامل</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Load saved settings
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedProvider = localStorage.getItem('aiProvider') || 'local';
+        const savedModel = localStorage.getItem('aiModel') || 'gemini-2.5-flash';
+        const savedKey = localStorage.getItem('aiApiKey') || '';
+        const savedEndpoint = localStorage.getItem('aiEndpoint') || '';
+
+        document.getElementById('aiProvider').value = savedProvider;
+        document.getElementById('aiModel').value = savedModel;
+        document.getElementById('apiKey').value = savedKey;
+        document.getElementById('customEndpoint').value = savedEndpoint;
+
+        ['aiProvider', 'aiModel', 'apiKey', 'customEndpoint'].forEach(id => {
+            document.getElementById(id).addEventListener('change', saveSettings);
+            document.getElementById(id).addEventListener('input', saveSettings);
+        });
+
+        onProviderChange();
+    });
+
+    function saveSettings() {
+        localStorage.setItem('aiProvider', document.getElementById('aiProvider').value);
+        localStorage.setItem('aiModel', document.getElementById('aiModel').value);
+        localStorage.setItem('aiApiKey', document.getElementById('apiKey').value);
+        localStorage.setItem('aiEndpoint', document.getElementById('customEndpoint').value);
+    }
+
+    function onProviderChange() {
+        const provider = document.getElementById('aiProvider').value;
+        const modelInput = document.getElementById('aiModel');
+        const apiKeyField = document.getElementById('apiKeyField');
+        const modelField = document.getElementById('modelField');
+        const endpointField = document.getElementById('endpointField');
+        const badge = document.getElementById('engineModeBadge');
+
+        if (provider === 'local') {
+            apiKeyField.style.display = 'none';
+            modelField.style.display = 'none';
+            endpointField.style.display = 'none';
+            badge.innerText = 'وضع التلخيص المحلي (بدون مفتاح)';
+        } else if (provider === 'gemini') {
+            apiKeyField.style.display = 'block';
+            modelField.style.display = 'block';
+            endpointField.style.display = 'none';
+            if (!modelInput.value || modelInput.value.startsWith('gpt-')) {
+                modelInput.value = 'gemini-2.5-flash';
+            }
+            badge.innerText = 'متصل بـ Gemini API';
+        } else if (provider === 'openai') {
+            apiKeyField.style.display = 'block';
+            modelField.style.display = 'block';
+            endpointField.style.display = 'none';
+            if (!modelInput.value || modelInput.value.startsWith('gemini-')) {
+                modelInput.value = 'gpt-4o-mini';
+            }
+            badge.innerText = 'متصل بـ OpenAI API';
+        } else {
+            apiKeyField.style.display = 'block';
+            modelField.style.display = 'block';
+            endpointField.style.display = 'block';
+            badge.innerText = 'نقطة نهاية مخصصة';
+        }
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const pdfInput = document.getElementById('pdfInput');
+
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            handlePDFFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            handlePDFFile(e.target.files[0]);
+        }
+    });
+
+    async function handlePDFFile(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            alert('يرجى اختيار ملف بصيغة PDF فقط.');
+            return;
+        }
+
+        const loader = document.getElementById('statusLoader');
+        const fileStatus = document.getElementById('fileStatus');
+        loader.innerText = '⏳ جاري استخراج النص من ملف PDF...';
+        loader.style.display = 'block';
+        fileStatus.classList.remove('active');
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str).join(' ');
+                fullText += pageText + '
+
+';
+            }
+
+            loader.style.display = 'none';
+
+            if (!fullText.trim()) {
+                alert('تنبيه: يبدو أن ملف الـ PDF عبارة عن صور ممسوحة ضوئياً (Scan) ولا يحتوي على نص قابل للنسخ. يرجى لصق النص يدوياً.');
+                return;
+            }
+
+            document.getElementById('lectureInput').value = fullText.trim();
+            document.getElementById('fileNameDisplay').innerText = '📄 ' + file.name;
+            document.getElementById('pageCountDisplay').innerText = pdf.numPages + ' صفحات';
+            fileStatus.classList.add('active');
+
+            await processLecture();
+        } catch (err) {
+            loader.style.display = 'none';
+            alert('حدث خطأ أثناء قراءة ملف PDF. تأكد أن الملف غير محمي بكلمة مرور.');
+            console.error(err);
+        }
+    }
+
+    async function processLecture() {
+        const rawText = document.getElementById('lectureInput').value.trim();
+        if (!rawText) {
+            alert('يرجى رفع ملف PDF أو لصق نص المحاضرة أولاً.');
+            return;
+        }
+
+        const provider = document.getElementById('aiProvider').value;
+        const lengthMode = document.getElementById('summaryLength').value;
+        const btn = document.getElementById('summarizeBtn');
+        const loader = document.getElementById('statusLoader');
+
+        btn.disabled = true;
+        loader.innerText = provider === 'local'
+            ? '⏳ جاري التحليل والتلخيص محلياً...'
+            : '🤖 جاري إرسال النص إلى محرك الذكاء الاصطناعي...';
+        loader.style.display = 'block';
+
+        try {
+            let resultData;
+            if (provider === 'local') {
+                resultData = summarizeLocally(rawText, lengthMode);
+                document.getElementById('resultSourceBadge').innerText = 'تلخيص محلي';
+            } else {
+                resultData = await summarizeWithAI(rawText, lengthMode, provider);
+                document.getElementById('resultSourceBadge').innerText = `AI (${document.getElementById('aiModel').value})`;
+            }
+
+            renderSummary(rawText, resultData);
+        } catch (err) {
+            alert('تعذر التلخيص عبر محرك AI: ' + err.message);
+            console.error(err);
+        } finally {
+            btn.disabled = false;
+            loader.style.display = 'none';
+        }
+    }
+
+    async function summarizeWithAI(text, lengthMode, provider) {
+        const apiKey = document.getElementById('apiKey').value.trim();
+        const model = document.getElementById('aiModel').value.trim();
+        const customEndpoint = document.getElementById('customEndpoint').value.trim();
+
+        if (!apiKey) {
+            throw new Error('يرجى إدخال مفتاح API أولاً أو اختيار "تلخيص محلي فوري".');
+        }
+
+        const lengthInstruction = lengthMode === 'short'
+            ? 'اجعل الملخص مختصراً جداً (3 نقاط رئيسية فقط).'
+            : (lengthMode === 'detailed'
+                ? 'اجعل الملخص مفصلاً وشاملاً (حتى 8 نقاط رئيسية).'
+                : 'اجعل الملخص متوسطاً ومتوازناً (حوالي 5 نقاط رئيسية).');
+
+        const prompt = `أنت مساعد أكاديمي لطلاب الهندسة المعلوماتية. لخّص نص المحاضرة التالي باللغة العربية الواضحة، و${lengthInstruction}
+أعد النتيجة بصيغة JSON صالحة فقط بدون أي نص إضافي أو علامات markdown، بالشكل التالي:
+{
+  "coreIdea": "الفكرة المحورية في جملة أو جملتين",
+  "keyPoints": ["نقطة 1", "نقطة 2"],
+  "keywords": ["مصطلح 1", "مصطلح 2"],
+  "quiz": [{"q": "سؤال مراجعة؟", "a": "إجابة مختصرة"}]
+}
+
+نص المحاضرة:
+${text.slice(0, 24000)}`;
+
+        let rawReply = '';
+
+        if (provider === 'gemini') {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { responseMimeType: 'application/json' }
+                })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                throw new Error(data.error?.message || `HTTP ${resp.status}`);
+            }
+            rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } else {
+            const url = provider === 'openai'
+                ? 'https://api.openai.com/v1/chat/completions'
+                : customEndpoint;
+            if (!url) {
+                throw new Error('يرجى إدخال رابط Endpoint صحيح.');
+            }
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: model || 'gpt-4o-mini',
+                    messages: [{ role: 'user', content: prompt }],
+                    temperature: 0.3
+                })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                throw new Error(data.error?.message || `HTTP ${resp.status}`);
+            }
+            rawReply = data.choices?.[0]?.message?.content || '';
+        }
+
+        const cleanedJson = rawReply.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleanedJson);
+
+        return {
+            coreIdea: parsed.coreIdea || 'لم يتم استخراج فكرة محورية.',
+            keyPoints: Array.isArray(parsed.keyPoints) && parsed.keyPoints.length ? parsed.keyPoints : [parsed.coreIdea || text.slice(0, 200)],
+            keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
+            quiz: Array.isArray(parsed.quiz) ? parsed.quiz : []
+        };
+    }
+
+    function summarizeLocally(rawText, lengthMode) {
+        const maxSentences = lengthMode === 'short' ? 3 : (lengthMode === 'medium' ? 5 : 8);
+        const cleaned = rawText.replace(/\s+/g, ' ').trim();
+        const sentences = cleaned
+            .split(/(?<=[.!؟
+])\s+/)
+            .map(s => s.trim())
+            .filter(s => s.length > 20 && s.split(' ').length >= 3);
+
+        const fallbackSentences = sentences.length ? sentences : [cleaned.slice(0, 250)];
+
+        const stopWords = new Set([
+            'في', 'من', 'على', 'إلى', 'عن', 'مع', 'هذا', 'هذه', 'التي', 'الذي', 'أن', 'إن',
+            'كان', 'كانت', 'يكون', 'هو', 'هي', 'هم', 'نحن', 'أنا', 'كما', 'بين', 'عند', 'قد', 'لقد',
+            'كل', 'بعض', 'غير', 'أو', 'ثم', 'حتى', 'إذا', 'ما', 'لا', 'لم', 'لن', 'ذلك', 'تلك', 'حيث',
+            'the', 'is', 'in', 'at', 'of', 'on', 'and', 'a', 'to', 'for', 'with', 'as', 'by', 'that', 'this', 'are', 'be', 'from'
+        ]);
+
+        const wordFreq = {};
+        const words = cleaned.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/);
+        words.forEach(w => {
+            if (w.length > 2 && !stopWords.has(w)) {
+                wordFreq[w] = (wordFreq[w] || 0) + 1;
+            }
+        });
+
+        const scored = fallbackSentences.map((sentence, idx) => {
+            const sWords = sentence.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/);
+            let score = 0;
+            sWords.forEach(w => { if (wordFreq[w]) score += wordFreq[w]; });
+            score = score / Math.max(sWords.length, 1);
+            if (idx === 0) score *= 1.25;
+            return { sentence, score, idx };
+        });
+
+        const topSentences = scored
+            .sort((a, b) => b.score - a.score)
+            .slice(0, Math.min(maxSentences, scored.length))
+            .sort((a, b) => a.idx - b.idx);
+
+        const topKeywords = Object.entries(wordFreq)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8)
+            .map(entry => entry[0]);
+
+        const quiz = topSentences.slice(0, 2).map((item, index) => ({
+            q: `س${index + 1}: ما أبرز ما ورد في المحاضرة حول (${topKeywords[index] || 'هذا الموضوع'})؟`,
+            a: item.sentence
+        }));
+
+        return {
+            coreIdea: topSentences[0].sentence,
+            keyPoints: topSentences.map(s => s.sentence),
+            keywords: topKeywords,
+            quiz
+        };
+    }
+
+    function renderSummary(rawText, data) {
+        document.getElementById('coreIdeaBox').innerText = data.coreIdea;
+
+        const listEl = document.getElementById('keyPointsList');
+        listEl.innerHTML = '';
+        data.keyPoints.forEach(pt => {
+            const li = document.createElement('li');
+            li.innerText = pt;
+            listEl.appendChild(li);
+        });
+
+        const kwEl = document.getElementById('keywordsContainer');
+        kwEl.innerHTML = '';
+        data.keywords.forEach(kw => {
+            const span = document.createElement('span');
+            span.className = 'keyword-tag';
+            span.innerText = kw;
+            kwEl.appendChild(span);
+        });
+
+        const quizEl = document.getElementById('quizContainer');
+        quizEl.innerHTML = '';
+        data.quiz.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-item';
+            div.innerHTML = `
+                <div class="quiz-q">${item.q || ('س' + (idx + 1))}</div>
+                <div class="quiz-a">الإجابة: ${item.a || ''}</div>
+            `;
+            quizEl.appendChild(div);
+        });
+
+        const origWords = rawText.trim().split(/\s+/).length;
+        const sumText = [data.coreIdea, ...data.keyPoints].join(' ').trim();
+        const sumWords = sumText ? sumText.split(/\s+/).length : 0;
+        const savedPct = origWords > 0 ? Math.max(0, Math.round(((origWords - sumWords) / origWords) * 100)) : 0;
+
+        document.getElementById('statOrigWords').innerText = origWords;
+        document.getElementById('statSumWords').innerText = sumWords;
+        document.getElementById('statSaved').innerText = savedPct + '%';
+
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copySummary() {
+        const core = document.getElementById('coreIdeaBox').innerText;
+        const points = Array.from(document.querySelectorAll('#keyPointsList li')).map(li => '• ' + li.innerText).join('
+');
+        const fullSummary = `💡 الفكرة المحورية:
+${core}
+
+📝 أهم النقاط:
+${points}`;
+
+        navigator.clipboard.writeText(fullSummary).then(() => {
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = '✅ تم النسخ بنجاح!';
+            setTimeout(() => { btn.innerText = '📋 نسخ الملخص الكامل'; }, 2000);
+        });
+    }
+
+    function clearAll() {
+        document.getElementById('lectureInput').value = '';
+        document.getElementById('pdfInput').value = '';
+        document.getElementById('fileStatus').classList.remove('active');
+        document.getElementById('outputSection').style.display = 'none';
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const btn = document.getElementById('themeBtn');
+        btn.innerText = document.body.classList.contains('dark') ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+    }
+
+    function loadSample(type) {
+        const samples = {
+            os: "يُعرّف نظام التشغيل (Operating System) بأنه البرمجية الأساسية التي تدير موارد الحاسوب المادية والبرمجية وتوفر واجهة للتفاعل بين المستخدم والعتاد. من أهم وظائف نظام التشغيل إدارة العمليات (Process Management) حيث يقوم بجدولة المهام وتوزيع وقت المعالج بين البرامج المختلفة. كما يتولى نظام التشغيل إدارة الذاكرة الرئيسية وتخصيص المساحات لكل عملية وضمان عدم تداخلها. بالإضافة إلى ذلك يدير نظام الملفات وأجهزة الإدخال والإخراج لضمان كفاءة وأمان النظام.",
+            net: "تُعد حزمة بروتوكولات TCP/IP الأساس الذي تقوم عليه شبكة الإنترنت الحديثة لتبادل البيانات بين الأجهزة. يتكون النموذج من أربع طبقات رئيسية تبدأ بطبقة الوصول للشبكة ثم طبقة الإنترنت المسؤولة عن العنونة والتوجيه باستخدام بروتوكول IP. تليها طبقة النقل التي تضم بروتوكول TCP الموثوق الذي يضمن وصول الحزم بالترتيب الصحيح، وبروتوكول UDP السريع المناسب للبث المباشر. في القمة تأتي طبقة التطبيقات التي تشمل بروتوكولات مثل HTTP و DNS.",
+            algo: "تُستخدم الخوارزميات لحل المشكلات البرمجية عبر خطوات منطقية محددة ومرتبة. لقياس كفاءة أي خوارزمية نعتمد على تحليل التعقيد الزمني (Time Complexity) والتعقيد المكاني باستخدام تدوين Big-O. على سبيل المثال، تتميز خوارزمية البحث الثنائي بتعقيد زمني قدره O(log n) مما يجعلها أسرع بكثير من البحث الخطي O(n) عند التعامل مع البيانات المرتبة الضخمة. اختيار بنية البيانات المناسبة مثل الجداول المبعثرة أو الأشجار المتوازنة يقلل زمن التنفيذ بشكل كبير."
+        };
+        document.getElementById('lectureInput').value = samples[type];
+        processLecture();
+    }
+</script>
+
+</body>
+</html>
